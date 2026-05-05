@@ -1,25 +1,40 @@
-import java.lang.classfile.TypeAnnotation.SupertypeTarget;
-import java.util.Arrays;
-import java.util.Scanner;
+class passByValue {
+    public static void passV(int x){
+        x = 100;
+        System.out.println(x);
+    }
+}
+
+class passRef {
+    int num = 10;
+    String name = "Sizan";
+}
+
+class factD {
+    public int facto(int n){
+        if(n == 0 || n == 1){
+            return 1;
+        }
+        return n * facto(n - 1);
+    } 
+}
 
 public class printStatements {
+
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        System.out.println("Enter String:");
-        String sentence = sc.nextLine();
-        String[] words = sentence.trim().split("\\s+");
+       
+        int a = 50;
+        passByValue p = new passByValue();
+        p.passV(a);
+        System.out.println("Pass by value: " + a);
 
-        StringBuilder result = new StringBuilder();
+        passRef R = new passRef();
+        passRef R1 = R;
 
-        for (String word : words) {
-            result.append(Character.toUpperCase(word.charAt(0)))
-                  .append(word.substring(1))
-                  .append(" ");
-        }
+        System.out.println(R.num);
+        System.out.println(R.name);
 
-        System.out.println(result.toString().trim());
-        }
-       }
-    
-
-
+        factD D = new factD();
+        System.out.println("Factorial: " + D.facto(5));
+    }
+}
