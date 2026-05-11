@@ -1,6 +1,7 @@
 class passByValue {
-    public static void passV(int x){
-        x = 100;
+    int speed = 100;
+    public static void passV(passByValue x){
+        x.speed = 100;
         System.out.println(x);
     }
 }
@@ -25,8 +26,11 @@ public class printStatements {
        
         int a = 50;
         passByValue p = new passByValue();
-        p.passV(a);
+        System.out.println(p.speed);
+        
         System.out.println("Pass by value: " + a);
+
+        System.out.println(a);
 
         passRef R = new passRef();
         passRef R1 = R;

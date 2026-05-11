@@ -8,7 +8,10 @@ public class Operators{
         x++;
         System.out.println(x);
         ++x;
+
         System.out.println(x);
+        int su = ++x + x++;
+        System.out.println(su);
         --x;
         System.out.println(x);
         x--;
